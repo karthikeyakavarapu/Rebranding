@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-ULTRALUX | Reimagined by Karthik</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background: #000; color: #fff; overflow-x: hidden; }
+        .luxury-font { font-family: 'Syncopate', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .active-ring { border: 2px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+        .car-image { transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        .liquid-silver { background: linear-gradient(135deg, #fff 0%, #94a3b8 50%, #475569 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const App = () => {
+            const [selectedId, setSelectedId] = useState(0);
+
+            const fleet = [
+                { name: "Vision K-1", type: "Hyper-Coupe", range: "850km", hp: "1200", img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800" },
+                { name: "Apex GT", type: "Grand Tourer", range: "720km", hp: "950", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" },
+                { name: "Lunar SUV", type: "All-Terrain", range: "900km", hp: "800", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800" },
+                { name: "Spectre S", type: "Sedan", range: "650km", hp: "600", img: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=800" },
+                { name: "K-Vortex", type: "Track Special", range: "500km", hp: "1500", img: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800" },
+                { name: "Zenith X", type: "Lounge", range: "1100km", hp: "450", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800" },
+                { name: "Aero Roadster", type: "Convertible", range: "600km", hp: "700", img: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf0a3?w=800" },
+                { name: "Titan EV", type: "Armored SUV", range: "800km", hp: "1100", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800" },
+                { name: "Flow Concept", type: "Experimental", range: "1500km", hp: "300", img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800" },
+                { name: "Shadow GT", type: "Stealth Coupe", range: "700km", hp: "1000", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800" },
+                { name: "Nova Compact", type: "City Pulse", range: "450km", hp: "250", img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800" },
+                { name: "Elysium 7", type: "Limo-AI", range: "1000km", hp: "500", img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800" },
+                { name: "Pulse One", type: "Drift Special", range: "550km", hp: "900", img: "https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=800" },
+                { name: "Karthik Prime", type: "Flagship", range: "2000km", hp: "2000", img: "https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?w=800" },
+                { name: "Horizon", type: "Solar Hypercar", range: "∞ km", hp: "750", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" }
+            ];
+
+            const handleReserve = () => {
+                const car = fleet[selectedId];
+                const subject = encodeURIComponent(`Reservation Request: ${car.name}`);
+                const body = encodeURIComponent(`Hello Karthik,\n\nI am interested in reserving the M-ULTRALUX ${car.name}.\n\nModel Details:\n- Type: ${car.type}\n- Power: ${car.hp} HP\n- Range: ${car.range}\n\nPlease contact me with more details.`);
+                window.location.href = `mailto:karthikakavarapuu@gmail.com?subject=${subject}&body=${body}`;
+            };
+
+            useEffect(() => { lucide.createIcons(); }, [selectedId]);
+
+            return (
+                <div className="min-h-screen">
+                    <nav className="fixed w-full z-50 p-6 flex justify-between items-center bg-black/80 backdrop-blur-xl border-b border-white/5">
+                        <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center font-bold text-black text-xs">M</div>
+                            <span className="luxury-font text-xs tracking-[0.3em]">M-ULTRALUX</span>
+                        </div>
+                        <div className="hidden lg:flex gap-10 text-[10px] uppercase font-bold tracking-widest text-slate-400">
+                            <a href="#" className="hover:text-white transition">Showroom</a>
+                            <a href="#" className="hover:text-white transition">Tech</a>
+                            <a href="#" className="hover:text-white transition">K-Connect</a>
+                        </div>
+                        <button className="bg-white text-black px-6 py-2 rounded-full text-[10px] font-black uppercase">Menu</button>
+                    </nav>
+
+                    <main className="pt-32 px-6 max-w-7xl mx-auto">
+                        <div className="grid lg:grid-cols-12 gap-12 mb-20">
+                            {/* Car Display */}
+                            <div className="lg:col-span-8">
+                                <div className="relative glass rounded-[4rem] overflow-hidden group">
+                                    <div className="absolute inset-0 bg-blue-600/5 group-hover:bg-blue-600/10 transition-colors"></div>
+                                    <img 
+                                        src={fleet[selectedId].img} 
+                                        className="w-full h-[300px] md:h-[500px] object-cover car-image p-6 rounded-[5rem]"
+                                        alt={fleet[selectedId].name}
+                                    />
+                                    <div className="absolute bottom-10 left-10">
+                                        <h2 className="luxury-font text-4xl md:text-6xl liquid-silver mb-2">{fleet[selectedId].name}</h2>
+                                        <p className="text-blue-400 font-bold uppercase tracking-widest text-xs">{fleet[selectedId].type}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Stats & Action */}
+                            <div className="lg:col-span-4 flex flex-col justify-center space-y-8">
+                                <div className="space-y-6">
+                                    <div className="flex justify-between items-end border-b border-white/10 pb-4">
+                                        <span className="text-slate-500 text-xs uppercase font-bold">Autonomy Range</span>
+                                        <span className="text-3xl font-light">{fleet[selectedId].range}</span>
+                                    </div>
+                                    <div className="flex justify-between items-end border-b border-white/10 pb-4">
+                                        <span className="text-slate-500 text-xs uppercase font-bold">Peak Output</span>
+                                        <span className="text-3xl font-light">{fleet[selectedId].hp} <small className="text-xs">HP</small></span>
+                                    </div>
+                                    <div className="flex justify-between items-end border-b border-white/10 pb-4">
+                                        <span className="text-slate-500 text-xs uppercase font-bold">AI Core</span>
+                                        <span className="text-3xl font-light">K-26</span>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={handleReserve}
+                                    className="w-full bg-blue-600 hover:bg-blue-500 py-6 rounded-3xl font-black uppercase tracking-widest text-sm transition-all shadow-[0_20px_40px_rgba(37,99,235,0.3)]"
+                                >
+                                    Reserve via Karthik
+                                </button>
+                                <p className="text-[10px] text-center text-slate-500 uppercase tracking-widest italic">Direct Email Inquiry to Founder</p>
+                            </div>
+                        </div>
+
+                        {/* 15 Car Selection Grid */}
+                        <div className="mb-20">
+                            <h3 className="luxury-font text-xl mb-10 tracking-widest">The Fleet <span className="text-slate-600 text-sm italic">/ 15 Models</span></h3>
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                                {fleet.map((car, idx) => (
+                                    <div 
+                                        key={idx}
+                                        onClick={() => setSelectedId(idx)}
+                                        className={`glass p-4 rounded-3xl cursor-pointer transition-all hover:border-blue-500/50 ${selectedId === idx ? 'active-ring bg-blue-600/10' : ''}`}
+                                    >
+                                        <img src={car.img} className="w-full h-24 object-cover rounded-2xl mb-3" />
+                                        <p className="text-[10px] font-bold uppercase truncate">{car.name}</p>
+                                        <p className="text-[9px] text-slate-500 uppercase">{car.type}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </main>
+
+                    <footer className="p-12 border-t border-white/5 text-center bg-zinc-950">
+                        <div className="flex justify-center gap-8 mb-6">
+                            <i data-lucide="instagram" className="w-5 h-5 text-slate-500"></i>
+                            <i data-lucide="twitter" className="w-5 h-5 text-slate-500"></i>
+                            <i data-lucide="mail" className="w-5 h-5 text-slate-500"></i>
+                        </div>
+                        <p className="luxury-font text-[9px] text-slate-700 tracking-[0.5em] mb-2 uppercase">© 2026 M-ULTRALUX BY KARTHIK DESIGN</p>
+                        <p className="text-[8px] text-slate-800 uppercase font-bold">Digital Concierge: karthikakavarapuu@gmail.com</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
